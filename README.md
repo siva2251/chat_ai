@@ -1,20 +1,72 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Gemini Chat Interface
 
-# Run and deploy your AI Studio app
+A modern React + Vite chat interface powered by Google Gemini streaming responses.  
+The app supports multiple chat sessions, markdown rendering, and a responsive two-panel layout.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/temp/1
+- Real-time streamed model responses
+- Multi-session chat history stored in browser `localStorage`
+- Markdown rendering for assistant responses
+- Responsive UI with sidebar, chat area, and message composer
+- Built with TypeScript and React 19
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- React 19
+- TypeScript
+- Vite
+- `@google/genai`
+- `react-markdown`
+- `lucide-react`
 
+## Prerequisites
+
+- Node.js 18+ (recommended: latest LTS)
+- npm 9+
+- Gemini API key
+
+## Getting Started
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+
+```bash
+npm install
+```
+
+2. Create or update `.env.local` in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open the app at `http://localhost:3000`.
+
+## Available Scripts
+
+- `npm run dev` - Start the local development server
+- `npm run build` - Build the app for production
+- `npm run preview` - Preview the production build locally
+
+## Project Structure
+
+```text
+.
+├─ components/         # UI components (sidebar, chat area, input)
+├─ services/           # Gemini API integration
+├─ App.tsx             # Main app container and chat session state
+├─ index.tsx           # React entry point
+├─ types.ts            # Shared TypeScript types
+└─ vite.config.ts      # Vite config and env key mapping
+```
+
+## Notes
+
+- Chat sessions are persisted in browser storage under `chat_sessions`.
+- The Gemini API key is injected at build/dev time from `GEMINI_API_KEY`.
